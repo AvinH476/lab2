@@ -1,0 +1,51 @@
+myEmployees = {}
+
+while 1:
+    print("1. Add an employee")
+    print("2. Delete an employee")
+    print("3. Modify an employee")
+    print("4. Display employees")
+    print("5. Exit")
+
+    option = input("Select a number:")
+
+    if option == "1":
+        eid = input("Enter employee ID:")
+        nname = input("Enter employee name:")
+        ppay = int(input("Enter basic pay:"))
+        aallowance = int(input("Enter allowance:"))
+        ddeductions = int(input("Enter deductions:"))
+        ttax = int(input("Enter taxes:"))
+
+        netpay = ppay + aallowance
+        grosspay = netpay - (ddeductions + ttax)
+
+        myEmployees.update({nname: {
+            "name": nname,
+            "pay": ppay,
+            "allowance": aallowance,
+            "deductions": ddeductions,
+            "taxes": ttax,
+            "NetPay": netpay,
+            "GrossPay": grosspay,
+            }})
+
+    elif option == "2":
+        eid = input("Enter the employee to remove: ")
+        if eid in myEmployees:
+            del myEmployees[eid]
+
+    elif option == "3":
+        eid = input("Enter the employee ID to update: ")
+        if eid in myEmployees:
+            nname = input("Enter employee name:")
+            ppay = int(input("Enter basic pay:"))
+            aallowance = int(input("Enter allowance:"))
+            ddeductions = int(input("Enter deductions:"))
+            ttax = int(input("Enter taxes:"))
+
+    elif option == "4":
+        print(myEmployees)
+
+    elif option == "5":
+        break
